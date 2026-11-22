@@ -1,6 +1,8 @@
-import pandas as pd
-from mortgage_default_risk.features import COLUMNS
 from pathlib import Path
+
+import pandas as pd
+
+from mortgage_default_risk.features import COLUMNS, KEEP_COLUMNS
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_ROOT/ "data"/ "raw"
@@ -27,4 +29,14 @@ def count_non_empty_values(quarter:str,chunksize:int):
         total_non_empty += non_empty_per_chunk
         total_rows += len(chunk)
     return total_non_empty,total_rows
+
+def convert_to_parquet(quarter:str,chunksize:int):
+    file = find_file(quarter)
+    out_dir = PROCESSED_DIR/quarter
+    out_dir.mkdir(parents=True,exist_ok=True)
+    reader = pd.read_csv(file,header=None,sep="|",usecols=KEEP_COLUMNS,names=COLUMNS,dtype=str,chunksize=chunksize)
+    for i,chunk in enumerate(reader):
+        chunk.to_parquet(out_dir/f"part_{i:04d}.parquet",index=False)
+    return out_dir
+
    
