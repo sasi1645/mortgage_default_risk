@@ -123,4 +123,57 @@ COLUMNS = [
     "orig_fannie_score",  # 118
 ]
 
-KEEP_COLUMNS = ['loan_id', 'reporting_period', 'channel', 'seller_name', 'servicer_name', 'orig_interest_rate', 'current_interest_rate', 'orig_upb', 'current_actual_upb', 'orig_loan_term', 'orig_date', 'first_payment_date', 'loan_age', 'remaining_months_to_legal_maturity', 'remaining_months_to_maturity', 'maturity_date', 'orig_ltv', 'orig_cltv', 'num_borrowers', 'dti', 'borrower_credit_score_orig', 'co_borrower_credit_score_orig', 'first_time_buyer_flag', 'loan_purpose', 'property_type', 'num_units', 'occupancy_status', 'property_state', 'msa', 'zip_code_short', 'mi_percentage', 'amortization_type', 'prepayment_penalty_flag', 'interest_only_flag', 'current_delinquency_status', 'loan_payment_history', 'modification_flag', 'zero_balance_code', 'zero_balance_effective_date', 'upb_at_removal', 'total_principal_current', 'modification_non_interest_bearing_upb', 'principal_forgiveness_amount', 'mi_type', 'servicing_activity_flag', 'special_eligibility_program', 'foreclosure_principal_writeoff', 'relocation_mortgage_flag', 'property_valuation_method', 'high_balance_loan_flag', 'borrower_assistance_plan', 'hltv_refinance_option_flag', 'repurchase_make_whole_proceeds_flag', 'alt_delinquency_resolution', 'alt_delinquency_resolution_count', 'total_deferral_amount', 'payment_deferral_modification_flag']
+KEEP_COLUMNS = ['loan_id', 'reporting_period', 'channel', 'seller_name', 'servicer_name', 'orig_interest_rate', 'current_interest_rate', 'orig_upb', 'current_actual_upb', 'orig_loan_term', 'orig_date', 'first_payment_date', 'loan_age',
+ 'remaining_months_to_legal_maturity', 'remaining_months_to_maturity', 'maturity_date', 'orig_ltv', 'orig_cltv', 'num_borrowers', 'dti', 'borrower_credit_score_orig', 'co_borrower_credit_score_orig', 'first_time_buyer_flag', 'loan_purpose', 'property_type', 'num_units', 'occupancy_status', 
+ 'property_state', 'msa', 'zip_code_short', 'mi_percentage', 'amortization_type', 'prepayment_penalty_flag', 'interest_only_flag', 'current_delinquency_status', 'loan_payment_history', 
+ 'modification_flag', 'zero_balance_code', 'zero_balance_effective_date', 'upb_at_removal', 'total_principal_current', 'modification_non_interest_bearing_upb', 
+ 'principal_forgiveness_amount', 'mi_type', 'servicing_activity_flag', 'special_eligibility_program', 'foreclosure_principal_writeoff', 'relocation_mortgage_flag', 'property_valuation_method', 'high_balance_loan_flag', 'borrower_assistance_plan', 
+ 'hltv_refinance_option_flag', 'repurchase_make_whole_proceeds_flag', 'alt_delinquency_resolution', 'alt_delinquency_resolution_count', 'total_deferral_amount', 'payment_deferral_modification_flag']
+
+# 31 features are fixed when a loan was taken.
+STATIC_COLUMNS = [
+    'loan_id', 'channel', 'seller_name', 'orig_interest_rate', 'orig_upb',
+    'orig_loan_term', 'orig_date', 'first_payment_date', 'orig_ltv', 'orig_cltv',
+    'num_borrowers', 'dti', 'borrower_credit_score_orig', 'co_borrower_credit_score_orig',
+    'first_time_buyer_flag', 'loan_purpose', 'property_type', 'num_units',
+    'occupancy_status', 'property_state', 'msa', 'zip_code_short', 'mi_percentage',
+    'amortization_type', 'prepayment_penalty_flag', 'interest_only_flag', 'mi_type',
+    'special_eligibility_program', 'relocation_mortgage_flag', 'property_valuation_method',
+    'high_balance_loan_flag', 'hltv_refinance_option_flag'
+]
+
+# changes montly.
+DYNAMIC_CHANGES_COLUMNS = [
+    'reporting_period', 'servicer_name', 'current_interest_rate', 'current_actual_upb',
+    'loan_age', 'remaining_months_to_legal_maturity', 'remaining_months_to_maturity',
+    'maturity_date', 'current_delinquency_status', 'loan_payment_history',
+    'modification_flag', 'total_principal_current', 'modification_non_interest_bearing_upb',
+    'principal_forgiveness_amount', 'servicing_activity_flag', 'borrower_assistance_plan',
+    'alt_delinquency_resolution', 'alt_delinquency_resolution_count',
+    'total_deferral_amount', 'payment_deferral_modification_flag'
+]
+
+# The static columns have dates, categories and continuous columns as below:
+
+STATIC_ID = ['loan_id']
+
+STATIC_DATE_COLUMNS = ['orig_date', 'first_payment_date']
+
+STATIC_CATEGORICAL_COLUMNS = [
+    'channel', 'seller_name', 'first_time_buyer_flag', 'loan_purpose',
+    'property_type', 'occupancy_status', 'property_state', 'msa', 'zip_code_short',
+    'amortization_type', 'prepayment_penalty_flag', 'interest_only_flag', 'mi_type',
+    'special_eligibility_program', 'relocation_mortgage_flag',
+    'property_valuation_method', 'high_balance_loan_flag', 'hltv_refinance_option_flag'
+]
+
+STATIC_NUMERIC_COLUMNS = [
+    'orig_interest_rate', 'orig_upb', 'orig_loan_term', 'orig_ltv', 'orig_cltv',
+    'num_borrowers', 'dti', 'borrower_credit_score_orig',
+    'co_borrower_credit_score_orig', 'num_units', 'mi_percentage'
+]
+
+
+# The five columns we need are:
+
+LABEL_COLUMNS = ['loan_id', 'reporting_period', 'loan_age', 'current_delinquency_status', 'zero_balance_code']

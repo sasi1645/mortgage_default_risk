@@ -14,6 +14,10 @@ def find_file(quarter:str)->Path:
         raise FileNotFoundError(f"No file {quarter} was found in {RAW_DIR}.")
     return file_match
 
+def list_part_files(quarter:str):
+    part_files = sorted((PROCESSED_DIR/quarter).glob("part_*.parquet"))
+    return part_files
+
 def read_sample(quarter:str,rows:int)->pd.DataFrame:
     file = find_file(quarter)
     df = pd.read_csv(file,header=None,sep="|",names=COLUMNS,dtype=str,nrows=rows)
