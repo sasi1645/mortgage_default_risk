@@ -8,6 +8,11 @@ def clean_label_columns(data_label:pd.DataFrame)->pd.DataFrame:
     data_label['zero_balance_code'] = data_label['zero_balance_code'].astype('category')
     return data_label
 
+def clean_time_labels(data_time:pd.DataFrame)->pd.DataFrame:
+    data_time['loan_age'] = pd.to_numeric(data_time['loan_age'],errors='coerce')
+    data_time['reporting_period'] = pd.to_datetime(data_time['reporting_period'],format='%m%Y')
+    return data_time
+
 def clean_origination_columns(data_static:pd.DataFrame)->pd.DataFrame:
     data_static[STATIC_NUMERIC_COLUMNS] = data_static[STATIC_NUMERIC_COLUMNS].apply(pd.to_numeric,errors="coerce")
     data_static[STATIC_CATEGORICAL_COLUMNS] = data_static[STATIC_CATEGORICAL_COLUMNS].astype('category')

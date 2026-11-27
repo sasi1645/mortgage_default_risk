@@ -177,3 +177,6 @@ STATIC_NUMERIC_COLUMNS = [
 # The five columns we need are:
 
 LABEL_COLUMNS = ['loan_id', 'reporting_period', 'loan_age', 'current_delinquency_status', 'zero_balance_code']
+
+
+QUARTERS = ['2022Q1', '2022Q2', '2022Q3', '2022Q4']
